@@ -1,0 +1,12 @@
+location                  = "eastus2"
+hub_resource_group_name   = "rg-corp-hub-dev"
+spoke_resource_group_name = "rg-corp-spoke-dev"
+hub_vnet_name             = "vnet-corp-hub-dev"
+spoke_vnet_name           = "vnet-corp-spoke-dev"
+hub_address_space         = "10.0.0.0/16"
+spoke_address_space       = "10.1.0.0/16"
+tags = {
+  Environment = "dev"
+  Project     = "HubAndSpokeLandingZone"
+  ManagedBy   = "Terraform"
+}

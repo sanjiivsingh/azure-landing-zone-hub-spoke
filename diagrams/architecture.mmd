@@ -1,0 +1,24 @@
+flowchart TD
+    subgraph HubVNet["🌐 Central Hub Network (10.0.0.0/16)"]
+        AFW[Azure Firewall
+Standard / Premium Policy]
+        BASTION[Azure Bastion Subnet]
+        GW[GatewaySubnet
+VPN / ExpressRoute Ready]
+        MGMT[Management Subnet]
+    end
+
+    subgraph SpokeVNet["💼 Workload Spoke Network (10.1.0.0/16)"]
+        APP[App Subnet 10.1.1.0/24
+NSG Filtered]
+        DATA[Data Subnet 10.1.2.0/24
+Private DB Access]
+        PE[Private Endpoints 10.1.3.0/24]
+        UDR[User-Defined Route Table
+0.0.0.0/0 -> Azure Firewall]
+    end
+
+    HubVNet <-->|Bidirectional VNet Peering| SpokeVNet
+    APP --> UDR
+    DATA --> UDR
+    UDR -->|Forced Inspection| AFW
