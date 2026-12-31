@@ -35,21 +35,21 @@ resource "azurerm_subnet" "management" {
 }
 
 resource "azurerm_public_ip" "firewall" {
-  name                     = "pip-firewall-hub"
-  location                 = var.location
-  resource_group_name      = var.resource_group_name
-  allocation_method        = "Static"
-  sku                      = "Standard"
-  tags                     = var.tags
+  name                = "pip-firewall-hub"
+  location            = var.location
+  resource_group_name = var.resource_group_name
+  allocation_method   = "Static"
+  sku                 = "Standard"
+  tags                = var.tags
 }
 
 resource "azurerm_firewall_policy" "hub_policy" {
   #checkov:skip=CKV_AZURE_220:IDPS requires Azure Firewall Premium SKU
-  name                     = "afwp-hub-central"
-  location                 = var.location
-  resource_group_name      = var.resource_group_name
-  sku                      = "Standard"
-  tags                     = var.tags
+  name                = "afwp-hub-central"
+  location            = var.location
+  resource_group_name = var.resource_group_name
+  sku                 = "Standard"
+  tags                = var.tags
 }
 
 resource "azurerm_firewall" "hub" {
